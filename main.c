@@ -1,15 +1,23 @@
 #include <stdio.h>
 #include <math.h>
 
+double rad_to_deg(double);
 int main(void)
 {
-    float x;
-    scanf("%f", &x);
-    if (x <= 0)
+    double x,rad,d;
+    scanf("%lf", &x);
+    if (x < 0)
     {
         printf("NG");
         return 0;
     }
-    printf("%.2f", atan(x));
+    rad=atan(x);
+    d=rad_to_deg(rad);
+    
+    printf("%.2lf", d);
     return 0;
+}
+   double rad_to_deg(double rad)
+{
+    return rad*180/M_PI;
 }
