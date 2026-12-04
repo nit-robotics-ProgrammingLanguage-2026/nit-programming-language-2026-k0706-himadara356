@@ -1,37 +1,23 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <math.h>
 
-
-int gcd(int,int);
+double rad_to_deg(double);
 int main(void)
 {
-    int g_x = 0;
-    int g_ans = 0;
-    scanf("%d", &g_x);
-    if (g_x > 9966990)
+     double x,rad,d;
+    scanf("%lf", &x);
+    if (x < 0)
     {
         printf("NG");
         return 0;
     }
-    if (g_x<0)
-    {
-      g_x = -1*g_x;  
-    }
-    g_ans = gcd(g_x,9966990);
-    printf("%d", g_ans);
+    rad=atan(x);
+    d=rad_to_deg(rad);
+    
+    printf("%.2lf", d);
     return 0;
 }
-   int gcd(int g_x,int g_ans)
-{ 
-    int i = 0;
-    int ans = 0;
-    if (g_x==0)
-    {
-        return 9966990;
-    }
-     for(i=1;i<=g_x;i++)
-    { if  (9966990%i==0&&g_x%i==0)
-            ans = i;
-    }
-    return ans;
+   double rad_to_deg(double rad)
+{
+    return rad*180/M_PI;
 }
